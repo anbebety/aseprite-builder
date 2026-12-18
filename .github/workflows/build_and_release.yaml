@@ -66,6 +66,12 @@ jobs:
           os: [ windows-latest ]
         fail-fast: false
     steps:
+      - name: Install unzip (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: choco install unzip -y --no-progress
+
+      - uses: aseprite/get-ninja@main
       - name: Install Dependencies
         if: runner.os == 'Linux'
         shell: bash
